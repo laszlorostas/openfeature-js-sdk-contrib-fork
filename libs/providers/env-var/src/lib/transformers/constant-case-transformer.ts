@@ -1,3 +1,18 @@
+import type { caseTransformer, FlagKey, KeyTransformer } from './key-transformer';
+
+export const constantCaseDelimeter = '_';
+export const constantCaseTypeName = 'constantCase';
+
+export const constantCaseTransformer = (): KeyTransformer => (key: FlagKey) => {
+  return constantCase(key);
+};
+
+export const constantCaseHandler: caseTransformer = {
+  transformer: constantCaseTransformer,
+  delimeter: constantCaseDelimeter,
+  typeName: constantCaseTypeName,
+};
+
 // Support camel case ("camelCase" -> "camel Case" and "CAMELCase" -> "CAMEL Case").
 const DEFAULT_SPLIT_REGEXP = [/([a-z0-9])([A-Z])/g, /([A-Z])([A-Z][a-z])/g];
 

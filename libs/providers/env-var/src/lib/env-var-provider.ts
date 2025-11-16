@@ -1,17 +1,23 @@
 import type { JsonValue, Provider, ResolutionDetails } from '@openfeature/server-sdk';
-import { FlagNotFoundError, ParseError, StandardResolutionReasons } from '@openfeature/server-sdk';
-import { constantCase } from './constant-case';
+import { FlagNotFoundError, GeneralError, ParseError, StandardResolutionReasons } from '@openfeature/server-sdk';
+import type { EnvKeyTransformer, KeyTransformer } from './transformers/key-transformer';
+import { noTransformer } from './transformers/no-transformer';
+import { constantCaseTransform } from './transformers/key-transformer-builder';
+import { pipe } from './utils/pipe';
 
 export type Config = {
   /**
    * Transforms the flag key to upper case with an underscore between words. This
    * makes it easier to work with
    *
+   * @deprecated Please use keyTranformers field
    * @example is-banner-enabled => IS_BANNER_ENABLED
    *
    * @default false
    */
-  disableConstantCase: boolean;
+  disableConstantCase?: boolean;
+
+  keyTranformers?: KeyTransformer[];
 };
 
 export class EnvVarProvider implements Provider {
@@ -21,14 +27,28 @@ export class EnvVarProvider implements Provider {
 
   readonly runsOn = 'server';
 
-  private readonly options: Config;
+  private readonly keyTranformer: EnvKeyTransformer = noTransformer;
 
-  // use the constructor for provider-specific configuration
   constructor(options: Partial<Config> = {}) {
-    this.options = {
-      disableConstantCase: false,
-      ...options,
-    };
+    if (options.disableConstantCase && options.keyTranformers) {
+      throw new GeneralError(
+        "Configuration conflict: 'disableConstantCase' and 'keyTranformers' cannot be enabled at the same time.",
+      );
+    }
+
+    let keyTransformer: KeyTransformer[] = [];
+
+    if (options.disableConstantCase) {
+      keyTransformer = constantCaseTransform(options.disableConstantCase ?? false);
+    }
+
+    if (options.keyTranformers) {
+      keyTransformer = options.keyTranformers;
+    }
+
+    if (keyTransformer.length) {
+      this.keyTranformer = (flagkey: string): string => pipe(...keyTransformer)(flagkey);
+    }
   }
 
   async resolveBooleanEvaluation(flagKey: string): Promise<ResolutionDetails<boolean>> {
@@ -73,7 +93,7 @@ export class EnvVarProvider implements Provider {
     key: string,
     parse: (value: string) => T,
   ): ResolutionDetails<T> {
-    const envVarKey = this.options.disableConstantCase ? key : constantCase(key);
+    const envVarKey = this.keyTranformer(key);
     const value = process.env[envVarKey];
 
     if (!value) {
