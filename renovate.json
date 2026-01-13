@@ -1,21 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>open-feature/community-tooling"
-  ],
-  "dependencyDashboardApproval": true,
-  "packageRules": [
+  "extends": ["config:recommended", ":automergeTypes", ":automergeStableNonMajor", "npm:unpublishSafe"],
+  "semanticCommits": "enabled",
+  "regexManagers": [
     {
-      "enabled": false,
-      "matchPackageNames": ["/^@nx//", "/nx/"]
-    },
-    {
-      "groupName": "ESLint",
-      "matchPackageNames": ["/^@typescript-eslint//", "/^eslint/"]
-    },
-    {
-      "groupName": "Types",
-      "matchPackageNames": ["/^@types//"]
+      "fileMatch": ["^CONTRIBUTING.md$", "^.github/workflows/pr-checks.yaml$"],
+      "matchStrings": ["ghcr\\.io\\/open-feature\\/flagd-testbed:(?<currentValue>.*?)\\n"],
+      "depNameTemplate": "open-feature/test-harness",
+      "datasourceTemplate": "github-releases"
     }
   ]
 }

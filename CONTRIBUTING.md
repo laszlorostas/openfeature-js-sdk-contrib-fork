@@ -1,49 +1,140 @@
 # Contributing
 
-## System Requirements
+## Development
 
-node 24+, npm 8+ are recommended.
+### System Requirements
 
-## Compilation target(s)
+node 16+, npm 8+ are recommended.
 
-We target `es2015`, and require all modules to publish both ES-modules and CommonJS modules. The generators described below will configure this automatically.
+### Compilation Target(s)
 
-## Adding a module
+We target `es2015`, and publish both ES-modules and CommonJS modules.
 
-The project is a monorepo that uses NX to manage it's modules.
+### Installation and Dependencies
 
-The project has some NX generators for creating [hooks](https://openfeature.dev/docs/reference/concepts/hooks) and [providers](https://openfeature.dev/docs/reference/concepts/provider).
+Install dependencies with `npm ci`. `npm install` will update the package-lock.json with the most recent compatible versions.
 
-`npm run generate-hook` <- generates a hook module
-`npm run generate-provider` <- generates a provider module
+We value having as few runtime dependencies as possible. The addition of any dependencies requires careful consideration and review.
 
-The script will create the basic code scaffolding, and infrastructure to publish the artifact.
+### Modules
 
-## Documentation
+This repository uses [NPM workspaces](https://docs.npmjs.com/cli/v9/using-npm/workspaces) to establish a simple monorepo.
+Within the root project, there is one common project (`packages/shared`) which features common interfaces and code, consumed by the published modules (`packages/server` and `packages/web`).
+The shared module is built and published separately, and is a peer dependency of the SDK packages.
+Consumers need not install it separately, since `npm` and `yarn` automatically install required peers.
+In order to prevent regressions cause by incompatibilities due to version mismatches, the SDKs are locked to a particular version of the `@openfeature/core` module, and the CI enforces that it's released before any dependant SDKs (see [the related workflow](./.github/workflows/audit-pending-releases.yml)).
 
-Any published modules must have documentation in their root directory, explaining the basic purpose of the module as well as installation and usage instructions.
-Instructions for how to develop a module should also be included (required system dependencies, instructions for testing locally, etc).
+### Testing
 
-## Testing
+Run tests with `npm test`.
 
-Any published modules must have reasonable test coverage.
-The NX scaffolding will generate stub tests for you when you create your project.
+### End-to-End Tests
 
-Use `npm run test` to test the entire project.
-Use `npx nx test {MODULE NAME}` to test just a single module.
-Module names can be listed using `npx nx show projects`.
+The continuous integration runs a set of [gherkin e2e tests](https://github.com/open-feature/test-harness/blob/main/features/evaluation.feature) using in-memory provider. These tests run with the "e2e" npm script. If you'd like to run them locally, follow the steps below:
 
-## Releases
+```
+npm run e2e-server
+```
 
-This repo uses _Release Please_ to release packages.
-Release Please sets up a running PR that tracks all changes for the library components, and maintains the versions according to [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/), generated when [PRs are merged](https://github.com/amannn/action-semantic-pull-request). 
-When Release Please's running PR is merged, any changed artifacts are published.
-Breaking changes should be identified by using a semantic PR title.
+for the server e2e tests and
 
-## Dependencies
+```
+npm run e2e-web
+```
 
-Keep dependencies to a minimum, especially non-dev dependencies.
-The JS-SDK should be a _peer dependency_ of your module.
-Run `npm run package`, and then verify the dependencies in `dist/libs/{MODULE_PATH}/package.json` are appropriate.
-Keep in mind, though one version of the JS-SDK is used for all modules in testing, each module may have a different peer-dependency requirement for the JS-SDK (e.g: one module may require ^1.2.0 while another might require ^1.4.0).
-Be sure to properly express the JS-SDK peer dependency version your module requires.
+for the web e2e tests.
+
+### Packaging
+
+Both ES modules and CommonJS modules are supported, so consumers can use both `require` and `import` functions to utilize this module. This is accomplished by building 2 variations of the output, under `dist/esm` and `dist/cjs`, respectively. To force resolution of the `dist/esm/**.js*` files as modules, a package json with only the context `{"type": "module"}` is included at a in a `postbuild` step. Type declarations are included at `/dist/types/`
+
+## Pull Request
+
+All contributions to the OpenFeature project are welcome via GitHub pull requests.
+
+To create a new PR, you will need to first fork the GitHub repository and clone upstream.
+
+```bash
+git clone https://github.com/open-feature/js-sdk.git openfeature-js-sdk
+```
+
+Navigate to the repository folder
+
+```bash
+cd openfeature-js-sdk
+```
+
+Add your fork as an origin
+
+```bash
+git remote add fork https://github.com/YOUR_GITHUB_USERNAME/js-sdk.git
+```
+
+Makes sure your development environment is all setup by building and testing
+
+```bash
+npm install
+npm test
+```
+
+To start working on a new feature or bugfix, create a new branch and start working on it.
+
+```bash
+git checkout -b feat/NAME_OF_FEATURE
+# Make your changes
+git add --all
+git commit --signoff
+git push fork feat/NAME_OF_FEATURE
+```
+
+Open a pull request against the main js-sdk repository.
+
+### How to Receive Comments
+
+- If the PR is not ready for review, please mark it as
+  [`draft`](https://github.blog/2019-02-14-introducing-draft-pull-requests/).
+- Make sure all required CI checks are clear.
+- Submit small, focused PRs addressing a single concern/issue.
+- Make sure the PR title reflects the contribution.
+- Write a summary that helps understand the change.
+- Include usage examples in the summary, where applicable.
+
+### How to Get PRs Merged
+
+A PR is considered to be **ready to merge** when:
+
+- Major feedback is resolved.
+- Urgent fix can take exception as long as it has been actively communicated.
+
+Any Maintainer can merge the PR once it is **ready to merge**. Note, that some
+PRs may not be merged immediately if the repo is in the process of a release and
+the maintainers decided to defer the PR to the next release train.
+
+If a PR has been stuck (e.g. there are lots of debates and people couldn't agree
+on each other), the owner should try to get people aligned by:
+
+- Consolidating the perspectives and putting a summary in the PR. It is
+  recommended to add a link into the PR description, which points to a comment
+  with a summary in the PR conversation.
+- Tagging domain experts (by looking at the change history) in the PR asking
+  for suggestion.
+- Reaching out to more people on the [CNCF OpenFeature Slack channel](https://cloud-native.slack.com/archives/C0344AANLA1).
+- Stepping back to see if it makes sense to narrow down the scope of the PR or
+  split it up.
+- If none of the above worked and the PR has been stuck for more than 2 weeks,
+  the owner should bring it to the OpenFeatures [meeting](README.md#contributing).
+
+## Releasing
+
+As with most OpenFeature repos, release-please supports our release process.
+For this SDK specifically, keep in mind this is a monorepo with dependencies with between components.
+If there are multiple release PRs open, ensure that you release them in order consistent with their dependency graph, waiting for each to fully complete.
+For example, if there are pending releases for: `@openfeature/core`, `@openfeature/web-sdk` and `@openfeature/react-sdk`, release them in that order.
+
+Also ensure that if there are changes in an artifact which depend on changes in a dependency, that you reflect that in the `peerDependencies` field.
+For example, if a new release of `@openfeature/web-sdk` depends on features added in `@openfeature/core`, update the required minimum version of the `@openfeature/core` peer in the `@openfeature/web-sdk` package.json.
+
+## Design Choices
+
+As with other OpenFeature SDKs, js-sdk follows the
+[openfeature-specification](https://github.com/open-feature/spec).

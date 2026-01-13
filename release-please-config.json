@@ -1,178 +1,49 @@
 {
-  "bootstrap-sha": "8ec3eb4db55b7c2d6c2d7edc7c7f3c147b47fd35",
+  "bootstrap-sha": "64eadd1b615997440ab4a246b941a24d13abd220",
   "separate-pull-requests": true,
+  "plugins": ["node-workspace"],
   "packages": {
-    "libs/hooks/open-telemetry": {
+    "packages/server": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
-      "versioning": "default",
-      "extra-files": ["src/lib/traces/tracing-hooks.ts"]
-    },
-    "libs/providers/go-feature-flag": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
+      "extra-files": ["README.md"],
       "versioning": "default"
     },
-    "libs/providers/flagd": {
+    "packages/web": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
+      "extra-files": ["README.md"],
       "versioning": "default"
     },
-    "libs/providers/flagd-web": {
+    "packages/react": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
+      "extra-files": ["README.md"],
       "versioning": "default"
     },
-    "libs/providers/env-var": {
+    "packages/angular/projects/angular-sdk": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
+      "extra-files": ["README.md"],
       "versioning": "default"
     },
-    "libs/shared/config-cat-core": {
+    "packages/nest": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
+      "extra-files": ["README.md"],
       "versioning": "default"
     },
-    "libs/providers/config-cat": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/config-cat-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/launchdarkly-client": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default",
-      "extra-files": ["src/lib/launchdarkly-client-provider.ts"]
-    },
-    "libs/providers/go-feature-flag-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/shared/flagd-core": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/shared/ofrep-core": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/flipt": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/ofrep": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/ofrep-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/flagsmith-client": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/flipt-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/growthbook-client": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/multi-provider": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/multi-provider-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/unleash-web": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/growthbook": {
-      "release-type": "node",
-      "prerelease": true,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/aws-ssm": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/providers/flagsmith": {
-      "release-type": "node",
-      "prerelease": false,
-      "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true,
-      "versioning": "default"
-    },
-    "libs/hooks/debounce": {
+    "packages/shared": {
       "release-type": "node",
       "prerelease": false,
       "bump-minor-pre-major": true,
@@ -182,13 +53,56 @@
   },
   "changelog-sections": [
     {
+      "type": "feat",
+      "section": "✨ New Features"
+    },
+    {
       "type": "fix",
       "section": "🐛 Bug Fixes"
     },
     {
-      "type": "feat",
-      "section": "✨ New Features"
+      "type": "chore",
+      "section": "🧹 Chore"
+    },
+    {
+      "type": "docs",
+      "section": "📚 Documentation"
+    },
+    {
+      "type": "perf",
+      "section": "🚀 Performance"
+    },
+    {
+      "type": "build",
+      "hidden": true,
+      "section": "🛠️ Build"
+    },
+    {
+      "type": "deps",
+      "section": "📦 Dependencies"
+    },
+    {
+      "type": "ci",
+      "hidden": true,
+      "section": "🚦 CI"
+    },
+    {
+      "type": "refactor",
+      "section": "🔄 Refactoring"
+    },
+    {
+      "type": "revert",
+      "section": "🔙 Reverts"
+    },
+    {
+      "type": "style",
+      "hidden": true,
+      "section": "🎨 Styling"
+    },
+    {
+      "type": "test",
+      "hidden": true,
+      "section": "🧪 Tests"
     }
-  ],
-  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json"
+  ]
 }

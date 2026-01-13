@@ -1,7 +1,5 @@
-# Add files here to ignore them from prettier formatting
-
-/dist
-/coverage
-
-/.nx/cache
-/.nx/workspace-data
+dist/
+node_modules/
+test-harness/
+package-lock.json
+CHANGELOG.md
